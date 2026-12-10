@@ -1,0 +1,1310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OldMoney Standard Operating Procedures</title>
+<meta name="description" content="Controlled operating procedures for deploying, administering and maintaining the OldMoney wealth intelligence platform.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>&#127963;</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+
+<style>
+/* ══════════════════════════════════════════════════════════════════
+   OldMoney SOP — tokens taken from the product's own tokens.css so
+   the controlled documents share the platform's identity.
+   Light palette is complete on bare :root; dark redefines tokens only.
+   ══════════════════════════════════════════════════════════════════ */
+:root {
+  --paper:     oklch(89.0% 0.021 84);
+  --raised:    oklch(91.5% 0.019 84);
+  --elevated:  oklch(93.5% 0.016 84);
+  --muted:     oklch(87.0% 0.021 84);
+  --inset:     oklch(85.0% 0.023 82);
+
+  --ink:       oklch(30% 0.022 62);
+  --ink-2:     oklch(43% 0.025 62);
+  --ink-3:     oklch(49% 0.024 64);
+  --ink-faint: oklch(60% 0.022 70);
+  --on-accent: oklch(100% 0 0);
+
+  --accent:      oklch(58% 0.115 46);
+  --accent-text: oklch(47% 0.118 44);
+
+  --sage:      oklch(59.5% 0.090 136);
+  --sage-text: oklch(50% 0.085 136);
+  --sage-bg:   oklch(93.5% 0.020 123);
+  --amber:     oklch(60.8% 0.115 81);
+  --amber-text:oklch(51% 0.095 81);
+  --amber-bg:  oklch(93.5% 0.020 82);
+  --brick:     oklch(61.8% 0.125 34);
+  --brick-text:oklch(52% 0.115 34);
+  --brick-bg:  oklch(93.5% 0.020 46);
+  --slate:     oklch(60% 0.048 230);
+  --slate-text:oklch(50.5% 0.045 230);
+  --slate-bg:  oklch(93.5% 0.012 205);
+
+  --hair: oklch(78% 0.020 75 / 55%);
+
+  --nm-raised-sm: 3px 3px 7px rgba(122,100,74,.26), -3px -3px 7px rgba(255,251,242,.80);
+  --nm-inset: inset 4px 4px 9px rgba(122,100,74,.26), inset -4px -4px 9px rgba(255,251,242,.72);
+
+  --sans:  'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --mono:  'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: oklch(26.0% 0.010 66); --raised: oklch(29.5% 0.012 66);
+    --elevated: oklch(33.0% 0.013 66); --muted: oklch(27.0% 0.011 66);
+    --inset: oklch(22.0% 0.009 66);
+    --ink: oklch(90% 0.020 82); --ink-2: oklch(74% 0.018 78);
+    --ink-3: oklch(66% 0.018 74); --ink-faint: oklch(58% 0.016 72);
+    --on-accent: oklch(26% 0.010 66);
+    --accent: oklch(66% 0.125 48); --accent-text: oklch(70% 0.120 50);
+    --sage: oklch(52.8% 0.090 136); --sage-text: oklch(68% 0.085 136); --sage-bg: oklch(52.8% 0.090 136 / 16%);
+    --amber: oklch(53.8% 0.100 81); --amber-text: oklch(68% 0.095 81); --amber-bg: oklch(53.8% 0.100 81 / 16%);
+    --brick: oklch(55% 0.125 34); --brick-text: oklch(68% 0.119 34); --brick-bg: oklch(55% 0.125 34 / 16%);
+    --slate: oklch(53.2% 0.048 230); --slate-text: oklch(68% 0.046 230); --slate-bg: oklch(53.2% 0.048 230 / 16%);
+    --hair: oklch(46% 0.016 66 / 50%);
+    --nm-raised-sm: 3px 3px 7px rgba(0,0,0,.48), -3px -3px 7px rgba(96,86,72,.22);
+    --nm-inset: inset 4px 4px 9px rgba(0,0,0,.52), inset -4px -4px 9px rgba(96,86,72,.20);
+  }
+}
+:root[data-theme="dark"] {
+  --paper: oklch(26.0% 0.010 66); --raised: oklch(29.5% 0.012 66);
+  --elevated: oklch(33.0% 0.013 66); --muted: oklch(27.0% 0.011 66);
+  --inset: oklch(22.0% 0.009 66);
+  --ink: oklch(90% 0.020 82); --ink-2: oklch(74% 0.018 78);
+  --ink-3: oklch(66% 0.018 74); --ink-faint: oklch(58% 0.016 72);
+  --on-accent: oklch(26% 0.010 66);
+  --accent: oklch(66% 0.125 48); --accent-text: oklch(70% 0.120 50);
+  --sage: oklch(52.8% 0.090 136); --sage-text: oklch(68% 0.085 136); --sage-bg: oklch(52.8% 0.090 136 / 16%);
+  --amber: oklch(53.8% 0.100 81); --amber-text: oklch(68% 0.095 81); --amber-bg: oklch(53.8% 0.100 81 / 16%);
+  --brick: oklch(55% 0.125 34); --brick-text: oklch(68% 0.119 34); --brick-bg: oklch(55% 0.125 34 / 16%);
+  --slate: oklch(53.2% 0.048 230); --slate-text: oklch(68% 0.046 230); --slate-bg: oklch(53.2% 0.048 230 / 16%);
+  --hair: oklch(46% 0.016 66 / 50%);
+  --nm-raised-sm: 3px 3px 7px rgba(0,0,0,.48), -3px -3px 7px rgba(96,86,72,.22);
+  --nm-inset: inset 4px 4px 9px rgba(0,0,0,.52), inset -4px -4px 9px rgba(96,86,72,.20);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  padding-inline: 20px;
+  padding-block: 0;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent-text); text-decoration: none; border-bottom: 1px solid color-mix(in oklch, var(--accent) 40%, transparent); }
+a:hover { border-bottom-color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* row-gap 0: the blocks below carry their own top margin, which a row gap would stack on */
+.shell { max-width: 1180px; margin-inline: auto; display: grid; grid-template-columns: 226px minmax(0,1fr); gap: 0 56px; align-items: start; }
+
+/* ── masthead ─────────────────────────────────────────────────── */
+.masthead { grid-column: 1/-1; padding-block: 52px 32px; border-bottom: 2px solid var(--accent); }
+.docref {
+  font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--accent-text); margin: 0 0 10px;
+}
+h1 {
+  font-family: var(--serif); font-weight: 700;
+  font-size: clamp(2.1rem, 5.2vw, 3rem); line-height: 1.05;
+  letter-spacing: -0.03em; color: var(--ink); margin: 0 0 10px; text-wrap: balance;
+}
+.standfirst { font-size: 1.0625rem; color: var(--ink-2); max-width: 62ch; margin: 0; text-wrap: pretty; }
+
+/* ── document control panel ───────────────────────────────────── */
+.control {
+  grid-column: 1/-1;
+  background: var(--raised); box-shadow: var(--nm-raised-sm);
+  border-radius: 13px; padding: 20px 22px;
+  margin-top: 28px;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 16px 24px;
+}
+.control dl { margin: 0; }
+.control dt {
+  font-family: var(--mono); font-size: 0.5625rem; text-transform: uppercase;
+  letter-spacing: 0.13em; color: var(--ink-3); margin-bottom: 4px;
+}
+.control dd { margin: 0; font-size: 0.875rem; color: var(--ink); font-weight: 600; }
+.control dd.m { font-family: var(--mono); font-size: 0.8125rem; }
+
+/* ── nav rail ─────────────────────────────────────────────────── */
+.rail { position: sticky; top: 20px; padding-bottom: 48px; margin-top: 44px; }
+.rail-title { font-family: var(--mono); font-size: 0.5625rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-3); margin: 0 0 10px; padding-left: 10px; }
+.rail ol { list-style: none; margin: 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 1px; }
+.rail a {
+  display: grid; grid-template-columns: 44px 1fr; gap: 6px;
+  padding: 4px 10px; border-radius: 7px; font-size: 0.78125rem; line-height: 1.32;
+  color: var(--ink-3); border-bottom: 0; transition: color 120ms, background-color 120ms;
+}
+.rail a .n { font-family: var(--mono); font-size: 0.625rem; color: var(--ink-faint); padding-top: 1px; }
+.rail a:hover { color: var(--ink); background: color-mix(in oklch, var(--muted) 70%, transparent); }
+.rail a.on { color: var(--ink); background: var(--raised); box-shadow: var(--nm-raised-sm); font-weight: 600; }
+.rail a.on .n { color: var(--accent-text); }
+.rail .grp { font-family: var(--mono); font-size: 0.5625rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-faint); margin: 14px 0 5px; padding-left: 10px; }
+
+main { min-width: 0; padding-bottom: 96px; margin-top: 44px; }
+
+/* ── parts & sections ─────────────────────────────────────────── */
+.part {
+  font-family: var(--mono); font-size: 0.625rem; text-transform: uppercase;
+  letter-spacing: 0.16em; color: var(--ink-3);
+  padding-bottom: 7px; border-bottom: 1px solid var(--hair);
+  margin: 56px 0 26px;
+}
+.part:first-child { margin-top: 0; }
+
+section { scroll-margin-top: 20px; }
+section + section { margin-top: 38px; }
+
+h2 { font-family: var(--serif); font-weight: 600; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); margin: 0 0 12px; text-wrap: balance; }
+h2 .sec { font-family: var(--mono); font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.06em; color: var(--accent-text); display: block; margin-bottom: 6px; }
+h3 { font-family: var(--sans); font-weight: 600; font-size: 0.9375rem; color: var(--ink); margin: 22px 0 7px; }
+h4 { font-family: var(--mono); font-weight: 500; font-size: 0.625rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); margin: 20px 0 7px; }
+p { margin: 0 0 12px; max-width: 70ch; text-wrap: pretty; }
+.lede { color: var(--ink-2); max-width: 68ch; }
+ul, ol.body { max-width: 70ch; margin: 0 0 13px; padding-left: 20px; }
+li { margin-bottom: 4px; }
+li::marker { color: var(--ink-faint); }
+strong { color: var(--ink); font-weight: 600; }
+code { font-family: var(--mono); font-size: 0.8125em; background: var(--inset); border-radius: 4px; padding: 1.5px 5px; color: var(--ink); }
+
+pre {
+  font-family: var(--mono); font-size: 0.75rem; line-height: 1.72;
+  background: var(--inset); box-shadow: var(--nm-inset);
+  border-radius: 10px; padding: 14px 16px; overflow-x: auto;
+  margin: 0 0 14px; color: var(--ink);
+}
+pre .c { color: var(--ink-faint); }
+pre .p { color: var(--accent-text); }
+
+/* ── procedure block ──────────────────────────────────────────── */
+.proc { background: var(--raised); box-shadow: var(--nm-raised-sm); border-radius: 14px; padding: 20px 22px 6px; }
+.proc-meta {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(130px,1fr));
+  gap: 12px 20px; padding: 12px 14px; margin: 0 0 18px;
+  background: var(--inset); box-shadow: var(--nm-inset); border-radius: 9px;
+}
+.proc-meta div span {
+  display: block; font-family: var(--mono); font-size: 0.5625rem;
+  text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-3); margin-bottom: 3px;
+}
+.proc-meta div b { font-size: 0.8125rem; color: var(--ink); font-weight: 600; }
+
+/* ── tables ───────────────────────────────────────────────────── */
+.tw { overflow-x: auto; margin: 0 0 16px; border-radius: 10px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.8125rem; min-width: 440px; }
+th {
+  font-family: var(--mono); font-size: 0.5625rem; text-transform: uppercase;
+  letter-spacing: 0.1em; color: var(--ink-3); text-align: left; font-weight: 500;
+  padding: 8px 11px; background: var(--muted); white-space: nowrap;
+}
+th:first-child { border-top-left-radius: 10px; }
+th:last-child { border-top-right-radius: 10px; }
+td { padding: 8px 11px; border-bottom: 1px solid var(--hair); vertical-align: top; color: var(--ink-2); }
+tr:last-child td { border-bottom: 0; }
+td.m { font-family: var(--mono); font-size: 0.75rem; color: var(--ink); white-space: nowrap; }
+td.num, th.num { font-family: var(--mono); font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; color: var(--ink); }
+td.step { font-family: var(--mono); font-size: 0.75rem; color: var(--accent-text); font-weight: 700; width: 34px; text-align: right; white-space: nowrap; }
+
+/* RACI letters */
+.raci { font-family: var(--mono); font-size: 0.6875rem; font-weight: 700; text-align: center; }
+.raci.R { color: var(--brick-text); }
+.raci.A { color: var(--accent-text); }
+.raci.C { color: var(--slate-text); }
+.raci.I { color: var(--ink-faint); }
+td.ctr { text-align: center; }
+
+/* ── callouts ─────────────────────────────────────────────────── */
+.note {
+  border-radius: 12px; border-left: 4px solid var(--slate); background: var(--slate-bg);
+  box-shadow: var(--nm-raised-sm); padding: 12px 15px; margin: 0 0 16px; max-width: 70ch;
+}
+.note.warn { border-left-color: var(--amber); background: var(--amber-bg); }
+.note.danger { border-left-color: var(--brick); background: var(--brick-bg); }
+.note.good { border-left-color: var(--sage); background: var(--sage-bg); }
+.note p { margin: 0; font-size: 0.84375rem; line-height: 1.55; }
+.note p + p { margin-top: 6px; }
+.note .t { font-weight: 600; font-size: 0.84375rem; display: block; margin-bottom: 2px; color: var(--slate-text); }
+.note.warn .t { color: var(--amber-text); }
+.note.danger .t { color: var(--brick-text); }
+.note.good .t { color: var(--sage-text); }
+
+kbd { font-family: var(--mono); font-size: 0.6875rem; background: var(--elevated); box-shadow: var(--nm-raised-sm); color: var(--ink); border-radius: 5px; padding: 2px 6px; white-space: nowrap; }
+
+footer { grid-column: 1/-1; border-top: 1px solid var(--hair); padding-block: 24px 60px; font-size: 0.8125rem; color: var(--ink-3); }
+footer p { max-width: 72ch; margin-bottom: 8px; }
+
+@media (max-width: 900px) {
+  .shell { grid-template-columns: minmax(0,1fr); gap: 0; }
+  .rail { position: static; background: var(--raised); box-shadow: var(--nm-raised-sm); border-radius: 13px; padding: 15px 12px; margin: 36px 0 32px; }
+  .rail ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px,1fr)); gap: 1px; }
+  .rail a.on { box-shadow: none; background: var(--muted); }
+  main { margin-top: 0; }
+  .masthead { padding-block: 36px 24px; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition-duration: .01ms !important; scroll-behavior: auto !important; } }
+html { scroll-behavior: smooth; }
+
+/* ── print: SOPs get printed and signed ───────────────────────── */
+@media print {
+  :root { --paper:#fff; --raised:#fff; --elevated:#fff; --muted:#f2efe9; --inset:#f6f4ef;
+          --ink:#000; --ink-2:#222; --ink-3:#555; --hair:#bbb;
+          --nm-raised-sm:none; --nm-inset:none; }
+  body { font-size: 10.5pt; padding: 0; }
+  .shell { display: block; max-width: none; }
+  .rail, .themer { display: none !important; }
+  .proc, .control, .note { border: 1px solid #bbb; break-inside: avoid; }
+  section, .proc { break-inside: avoid; }
+  .part { break-before: page; }
+  .part:first-child { break-before: avoid; }
+  a { color: #000; border-bottom: 0; }
+  a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; }
+  pre { white-space: pre-wrap; }
+}
+
+.themer {
+  position: fixed; right: 16px; bottom: 16px; z-index: 50;
+  font-family: var(--mono); font-size: 0.6875rem;
+  background: var(--elevated); color: var(--ink); box-shadow: var(--nm-raised-sm);
+  border: 0; border-radius: 999px; padding: 8px 14px; cursor: pointer;
+}
+.themer:hover { filter: brightness(1.04); }
+</style>
+</head>
+<body>
+
+<div class="shell">
+
+  <header class="masthead">
+    <p class="docref">SOP-OM-001 · Revision 1.0 · Controlled document</p>
+    <h1>OldMoney Standard Operating Procedures</h1>
+    <p class="standfirst">
+      The authorised procedures for deploying, administering, operating and decommissioning
+      the OldMoney wealth intelligence platform. Written against the application source,
+      not its marketing documentation.
+    </p>
+  </header>
+
+  <div class="control">
+    <dl><dt>Document ID</dt><dd class="m">SOP-OM-001</dd></dl>
+    <dl><dt>Revision</dt><dd class="m">1.0</dd></dl>
+    <dl><dt>Effective</dt><dd class="m">2026-12-09</dd></dl>
+    <dl><dt>Review cycle</dt><dd>Every 6 months</dd></dl>
+    <dl><dt>Document owner</dt><dd>Platform Operator</dd></dl>
+    <dl><dt>Applies to</dt><dd class="m">OldMoney API v1.0.0</dd></dl>
+    <dl><dt>Classification</dt><dd>Internal</dd></dl>
+    <dl><dt>Supersedes</dt><dd>None</dd></dl>
+  </div>
+
+  <nav class="rail" aria-label="Procedure index">
+    <p class="rail-title">Contents</p>
+
+    <p class="grp">Front matter</p>
+    <ol>
+      <li><a href="#s1"><span class="n">1</span><span>Purpose &amp; scope</span></a></li>
+      <li><a href="#s2"><span class="n">2</span><span>Definitions</span></a></li>
+      <li><a href="#s3"><span class="n">3</span><span>Roles &amp; RACI</span></a></li>
+    </ol>
+
+    <p class="grp">A · Deployment</p>
+    <ol>
+      <li><a href="#op01"><span class="n">OP-01</span><span>Initial deployment</span></a></li>
+      <li><a href="#op02"><span class="n">OP-02</span><span>Secrets &amp; config</span></a></li>
+      <li><a href="#op03"><span class="n">OP-03</span><span>Release update</span></a></li>
+      <li><a href="#op04"><span class="n">OP-04</span><span>Schema migration</span></a></li>
+    </ol>
+
+    <p class="grp">B · Access control</p>
+    <ol>
+      <li><a href="#op05"><span class="n">OP-05</span><span>Onboarding</span></a></li>
+      <li><a href="#op06"><span class="n">OP-06</span><span>Access review</span></a></li>
+      <li><a href="#op07"><span class="n">OP-07</span><span>Offboarding</span></a></li>
+    </ol>
+
+    <p class="grp">C · Data operations</p>
+    <ol>
+      <li><a href="#op08"><span class="n">OP-08</span><span>Data import</span></a></li>
+      <li><a href="#op09"><span class="n">OP-09</span><span>Price maintenance</span></a></li>
+      <li><a href="#op10"><span class="n">OP-10</span><span>Export &amp; reporting</span></a></li>
+    </ol>
+
+    <p class="grp">D · Continuity</p>
+    <ol>
+      <li><a href="#op11"><span class="n">OP-11</span><span>Backup</span></a></li>
+      <li><a href="#op12"><span class="n">OP-12</span><span>Restore</span></a></li>
+      <li><a href="#op13"><span class="n">OP-13</span><span>Incident response</span></a></li>
+    </ol>
+
+    <p class="grp">E · Assurance</p>
+    <ol>
+      <li><a href="#op14"><span class="n">OP-14</span><span>AI configuration</span></a></li>
+      <li><a href="#op15"><span class="n">OP-15</span><span>Audit review</span></a></li>
+      <li><a href="#op16"><span class="n">OP-16</span><span>Decommissioning</span></a></li>
+    </ol>
+
+    <p class="grp">Appendices</p>
+    <ol>
+      <li><a href="#axa"><span class="n">A</span><span>Control reference</span></a></li>
+      <li><a href="#axb"><span class="n">B</span><span>Command index</span></a></li>
+      <li><a href="#axc"><span class="n">C</span><span>Known limitations</span></a></li>
+      <li><a href="#axd"><span class="n">D</span><span>Revision history</span></a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <!-- ════════ FRONT MATTER ════════ -->
+    <p class="part">Front matter</p>
+
+    <section id="s1">
+      <h2><span class="sec">Section 1</span>Purpose and scope</h2>
+      <h3>1.1 Purpose</h3>
+      <p>
+        This document defines the mandatory procedures for operating the OldMoney platform:
+        a local-first, multi-tenant portfolio analytics system comprising a FastAPI service on
+        SQLite, a Next.js web client, and an optional locally-hosted language model.
+        Its purpose is to make operation repeatable, auditable and recoverable regardless of
+        who performs the work.
+      </p>
+
+      <h3>1.2 Scope</h3>
+      <p><strong>In scope:</strong> deployment, configuration, access administration, data
+      import and export, backup and restore, incident handling, audit review, and
+      decommissioning of any OldMoney instance.</p>
+      <p><strong>Out of scope:</strong> investment decisions, financial advice, portfolio
+      construction, and the regulatory reporting obligations of the operating entity. This
+      document governs the system, not the business conducted through it.</p>
+
+      <h3>1.3 Compliance</h3>
+      <p>
+        Procedures marked <strong>Mandatory</strong> must be performed as written. Deviations
+        require the Document Owner's approval and must be recorded in the deviation log
+        referenced in OP-15. Where this document and the application source disagree, the
+        source is authoritative and the discrepancy must be raised as a defect.
+      </p>
+    </section>
+
+    <section id="s2">
+      <h2><span class="sec">Section 2</span>Definitions</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+        <tbody>
+          <tr><td class="m">Organization</td><td>The tenant boundary. Every financial record carries an <code>org_id</code>; no query executes without it.</td></tr>
+          <tr><td class="m">Portfolio</td><td>A mandate with a declared base currency, holding one or more accounts.</td></tr>
+          <tr><td class="m">Account</td><td>A custodian or bank account within a portfolio.</td></tr>
+          <tr><td class="m">Holding</td><td>A position snapshot: asset, quantity, cost basis, as-of date.</td></tr>
+          <tr><td class="m">Transaction</td><td>A ledger entry. Twelve types are recognised (Appendix A).</td></tr>
+          <tr><td class="m">Asset</td><td>An instrument in the shared registry, carrying its own price history.</td></tr>
+          <tr><td class="m">Instance</td><td>One deployed stack: API service, web service and database volume.</td></tr>
+          <tr><td class="m">WAL</td><td>Write-Ahead Log. SQLite journal mode used by this platform; it changes how backups must be taken (OP-11).</td></tr>
+          <tr><td class="m">Copilot</td><td>The in-application AI assistant, backed by a configurable model provider.</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="s3">
+      <h2><span class="sec">Section 3</span>Roles and responsibilities</h2>
+      <p class="lede">
+        Two role families operate this platform and must not be conflated. <strong>Operational
+        roles</strong> act on the infrastructure and hold no application login by default.
+        <strong>Application roles</strong> are granted inside the product and confer no
+        infrastructure access.
+      </p>
+
+      <h3>3.1 Operational roles</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Role</th><th>Responsibility</th></tr></thead>
+        <tbody>
+          <tr><td class="m">Platform Operator</td><td>Owns deployment, configuration, secrets, backup, restore and incident response. Owns this document.</td></tr>
+          <tr><td class="m">Data Steward</td><td>Owns the correctness of imported data: file preparation, preview review, reconciliation after commit.</td></tr>
+          <tr><td class="m">Reviewer</td><td>Performs periodic access and audit reviews (OP-06, OP-15). Must not be the same person as the Platform Operator.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3.2 Application roles</h3>
+      <p>
+        The database stores six membership roles; the interface presents four. The mapping is
+        deliberately lossy and fails closed — an unrecognised role resolves to
+        <code>viewer</code>.
+      </p>
+      <div class="tw"><table>
+        <thead><tr><th>Stored role</th><th>Displayed as</th><th>Capability</th></tr></thead>
+        <tbody>
+          <tr><td class="m">SUPERADMIN</td><td class="m">owner</td><td>Full control, including cross-organization access</td></tr>
+          <tr><td class="m">ORG_ADMIN</td><td class="m">admin</td><td>Manages the organization and its membership</td></tr>
+          <tr><td class="m">ADVISOR</td><td class="m">member</td><td>Creates and edits portfolio data</td></tr>
+          <tr><td class="m">ANALYST</td><td class="m">member</td><td>Creates and edits portfolio data</td></tr>
+          <tr><td class="m">CLIENT</td><td class="m">viewer</td><td>Read-only</td></tr>
+          <tr><td class="m">VIEWER</td><td class="m">viewer</td><td>Read-only</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>3.3 RACI</h3>
+      <p>R = Responsible · A = Accountable · C = Consulted · I = Informed</p>
+      <div class="tw"><table>
+        <thead><tr>
+          <th>Procedure</th><th class="ctr">Operator</th><th class="ctr">Steward</th>
+          <th class="ctr">Reviewer</th><th class="ctr">Org Owner</th>
+        </tr></thead>
+        <tbody>
+          <tr><td class="m">OP-01 Initial deployment</td><td class="ctr"><span class="raci R">R/A</span></td><td class="ctr"><span class="raci I">I</span></td><td class="ctr"><span class="raci I">I</span></td><td class="ctr"><span class="raci C">C</span></td></tr>
+          <tr><td class="m">OP-02 Secrets &amp; config</td><td class="ctr"><span class="raci R">R/A</span></td><td class="ctr"><span class="raci I">—</span></td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci I">I</span></td></tr>
+          <tr><td class="m">OP-03 Release update</td><td class="ctr"><span class="raci R">R/A</span></td><td class="ctr"><span class="raci I">I</span></td><td class="ctr"><span class="raci I">I</span></td><td class="ctr"><span class="raci I">I</span></td></tr>
+          <tr><td class="m">OP-04 Schema migration</td><td class="ctr"><span class="raci R">R/A</span></td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci I">I</span></td><td class="ctr"><span class="raci I">I</span></td></tr>
+          <tr><td class="m">OP-05 Onboarding</td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci I">—</span></td><td class="ctr"><span class="raci I">I</span></td><td class="ctr"><span class="raci R">R/A</span></td></tr>
+          <tr><td class="m">OP-06 Access review</td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci I">—</span></td><td class="ctr"><span class="raci R">R</span></td><td class="ctr"><span class="raci A">A</span></td></tr>
+          <tr><td class="m">OP-07 Offboarding</td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci I">—</span></td><td class="ctr"><span class="raci I">I</span></td><td class="ctr"><span class="raci R">R/A</span></td></tr>
+          <tr><td class="m">OP-08 Data import</td><td class="ctr"><span class="raci I">I</span></td><td class="ctr"><span class="raci R">R/A</span></td><td class="ctr"><span class="raci I">—</span></td><td class="ctr"><span class="raci I">I</span></td></tr>
+          <tr><td class="m">OP-09 Price maintenance</td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci R">R/A</span></td><td class="ctr"><span class="raci I">—</span></td><td class="ctr"><span class="raci I">I</span></td></tr>
+          <tr><td class="m">OP-10 Export &amp; reporting</td><td class="ctr"><span class="raci I">—</span></td><td class="ctr"><span class="raci R">R</span></td><td class="ctr"><span class="raci I">I</span></td><td class="ctr"><span class="raci A">A</span></td></tr>
+          <tr><td class="m">OP-11 Backup</td><td class="ctr"><span class="raci R">R/A</span></td><td class="ctr"><span class="raci I">—</span></td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci I">I</span></td></tr>
+          <tr><td class="m">OP-12 Restore</td><td class="ctr"><span class="raci R">R/A</span></td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci I">I</span></td><td class="ctr"><span class="raci I">I</span></td></tr>
+          <tr><td class="m">OP-13 Incident response</td><td class="ctr"><span class="raci R">R/A</span></td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci I">I</span></td></tr>
+          <tr><td class="m">OP-14 AI configuration</td><td class="ctr"><span class="raci R">R</span></td><td class="ctr"><span class="raci I">I</span></td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci A">A</span></td></tr>
+          <tr><td class="m">OP-15 Audit review</td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci I">—</span></td><td class="ctr"><span class="raci R">R/A</span></td><td class="ctr"><span class="raci I">I</span></td></tr>
+          <tr><td class="m">OP-16 Decommissioning</td><td class="ctr"><span class="raci R">R</span></td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci C">C</span></td><td class="ctr"><span class="raci A">A</span></td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- ════════ PART A ════════ -->
+    <p class="part">Part A · Deployment &amp; environment</p>
+
+    <section id="op01">
+      <div class="proc">
+        <h2><span class="sec">OP-01 · Mandatory</span>Initial deployment</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Platform Operator</b></div>
+          <div><span>Trigger</span><b>New instance</b></div>
+          <div><span>Frequency</span><b>Once per instance</b></div>
+          <div><span>Duration</span><b>~15 minutes</b></div>
+        </div>
+
+        <h4>Prerequisites</h4>
+        <div class="tw"><table>
+          <thead><tr><th>Requirement</th><th>Minimum</th><th>Note</th></tr></thead>
+          <tbody>
+            <tr><td class="m">Docker Desktop</td><td class="m">4.x</td><td>WSL2 backend required on Windows</td></tr>
+            <tr><td class="m">Memory</td><td class="num">8 GB</td><td>16 GB if the Copilot runs locally</td></tr>
+            <tr><td class="m">Disk</td><td class="num">3 GB</td><td>Images plus the database volume</td></tr>
+          </tbody>
+        </table></div>
+        <p>For non-container deployment, Python 3.11+ and Node 18+ are required instead.</p>
+
+        <h4>Procedure</h4>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Clone the repository and <code>cp .env.example .env</code>.</td><td>A local <code>.env</code> exists.</td></tr>
+            <tr><td class="step">2</td><td>Generate and set <code>SECRET_KEY</code> per OP-02. Confirm <code>DEBUG=false</code>.</td><td>Key is ≥32 characters and unique to this instance.</td></tr>
+            <tr><td class="step">3</td><td>Run <code>make up</code>.</td><td>Images build, migrations apply, both services report healthy.</td></tr>
+            <tr><td class="step">4</td><td>Confirm service health.</td><td><code>GET /health</code> returns <code>{"status":"ok"}</code>.</td></tr>
+            <tr><td class="step">5</td><td>Create the first organization and owner account through the web client.</td><td>Owner can sign in and reach the dashboard.</td></tr>
+            <tr><td class="step">6</td><td>Record the instance in the asset register: hostname, deployment date, operator.</td><td>Register updated.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>Service endpoints</h4>
+        <div class="tw"><table>
+          <thead><tr><th>Service</th><th>Address</th></tr></thead>
+          <tbody>
+            <tr><td>Web client</td><td class="m">http://localhost:3000</td></tr>
+            <tr><td>API</td><td class="m">http://localhost:8000</td></tr>
+            <tr><td>OpenAPI / ReDoc</td><td class="m">/docs · /redoc</td></tr>
+            <tr><td>Health probe</td><td class="m">/health</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="note good">
+          <p><span class="t">Default network posture is closed</span>
+          Both container services bind to <code>127.0.0.1</code> only. The instance is not
+          reachable from the network until an operator deliberately changes this. Any change to
+          the published interface is a deviation requiring Document Owner approval and a
+          documented reverse-proxy and TLS configuration.</p>
+        </div>
+
+        <div class="note danger">
+          <p><span class="t">Do not seed a production instance</span>
+          <code>make seed</code> loads demonstration organizations whose accounts share a single
+          well-known password held in the repository seed script. It is for evaluation instances
+          only. Running it against an instance that holds real positions is a reportable
+          incident under OP-13.</p>
+        </div>
+
+        <h4>Verification &amp; records</h4>
+        <p>Deployment is complete when steps 4 and 5 both pass. Record: asset-register entry,
+        deployment date, application version, operator name.</p>
+      </div>
+    </section>
+
+    <section id="op02">
+      <div class="proc">
+        <h2><span class="sec">OP-02 · Mandatory</span>Secrets and configuration management</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Platform Operator</b></div>
+          <div><span>Trigger</span><b>Deployment or rotation</b></div>
+          <div><span>Frequency</span><b>Annual rotation</b></div>
+          <div><span>Duration</span><b>~10 minutes</b></div>
+        </div>
+
+        <h4>Generating the signing key</h4>
+<pre>python -c <span class="p">"import secrets; print(secrets.token_hex(32))"</span></pre>
+
+        <h4>Controls</h4>
+        <div class="tw"><table>
+          <thead><tr><th>Setting</th><th>Required value</th><th>Rationale</th></tr></thead>
+          <tbody>
+            <tr><td class="m">SECRET_KEY</td><td>≥32 chars, unique per instance</td><td>Signs access tokens</td></tr>
+            <tr><td class="m">DEBUG</td><td class="m">false</td><td>Enables the weak-key boot guard</td></tr>
+            <tr><td class="m">CORS_ORIGINS</td><td>Exact client origin only</td><td>Restricts browser callers</td></tr>
+            <tr><td class="m">NEXT_PUBLIC_ALLOW_DEMO</td><td>Unset</td><td>See warning below</td></tr>
+            <tr><td class="m">AI_PROVIDER</td><td class="m">ollama</td><td>Keeps inference local (OP-14)</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="note danger">
+          <p><span class="t">Two switches that must never be enabled in production</span></p>
+          <p><strong>Weak signing key.</strong> If <code>SECRET_KEY</code> matches a known default
+          and <code>DEBUG</code> is off, the service refuses to start. This guard is deliberate: a
+          publicly known key allows anyone to forge a token for any user, organization and role.
+          With <code>DEBUG</code> on, the same condition only logs a warning — which is why
+          <code>DEBUG=false</code> is mandatory outside local development.</p>
+          <p><strong>Demo login.</strong> <code>NEXT_PUBLIC_ALLOW_DEMO=true</code> creates a
+          client-side session with <em>no backend authentication whatsoever</em>. It exists for
+          local testing and must remain unset on any instance holding real data.</p>
+        </div>
+
+        <h4>Rotation procedure</h4>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Take a backup per OP-11.</td><td>Verified backup exists.</td></tr>
+            <tr><td class="step">2</td><td>Generate a new key and update <code>.env</code>.</td><td>New value stored in the secret manager.</td></tr>
+            <tr><td class="step">3</td><td>Restart the API service.</td><td>Service healthy.</td></tr>
+            <tr><td class="step">4</td><td>Notify users that re-authentication is required.</td><td>Notice sent before rotation.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note warn">
+          <p><span class="t">Rotation invalidates every active session</span>
+          All issued access tokens are signed with the previous key and stop verifying
+          immediately. Schedule rotation outside working hours and notify users first.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="op03">
+      <div class="proc">
+        <h2><span class="sec">OP-03</span>Release update</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Platform Operator</b></div>
+          <div><span>Trigger</span><b>Approved release</b></div>
+          <div><span>Frequency</span><b>As required</b></div>
+          <div><span>Duration</span><b>~20 minutes</b></div>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Confirm the release passed its quality gate: <code>make check</code> (lint, type-check, tests).</td><td>Gate green. See Appendix C for the known lint caveat.</td></tr>
+            <tr><td class="step">2</td><td>Take a backup per OP-11.</td><td>Verified backup exists and is restorable.</td></tr>
+            <tr><td class="step">3</td><td>Notify users of the maintenance window.</td><td>Notice issued.</td></tr>
+            <tr><td class="step">4</td><td>Pull the release and run <code>make build</code>.</td><td>Images rebuild without error.</td></tr>
+            <tr><td class="step">5</td><td>Run <code>make up</code>, then apply migrations per OP-04 if the release contains any.</td><td>Services healthy; schema at head.</td></tr>
+            <tr><td class="step">6</td><td>Smoke test: sign in, open the dashboard, open one portfolio, run one search.</td><td>All four succeed.</td></tr>
+            <tr><td class="step">7</td><td>If any step fails, roll back per OP-12 and record the failure.</td><td>Prior version restored.</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Records:</strong> release version, deployment timestamp, smoke-test outcome, operator.</p>
+      </div>
+    </section>
+
+    <section id="op04">
+      <div class="proc">
+        <h2><span class="sec">OP-04 · Mandatory</span>Database schema migration</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Platform Operator</b></div>
+          <div><span>Trigger</span><b>Release with migrations</b></div>
+          <div><span>Frequency</span><b>As required</b></div>
+          <div><span>Duration</span><b>~10 minutes</b></div>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Take a backup per OP-11. <strong>This step is not optional.</strong></td><td>Verified backup exists.</td></tr>
+            <tr><td class="step">2</td><td>Review pending revisions: <code>make migrate-history</code>.</td><td>Operator understands each pending change.</td></tr>
+            <tr><td class="step">3</td><td>Apply: <code>make migrate</code>.</td><td>Schema reaches head without error.</td></tr>
+            <tr><td class="step">4</td><td>Verify the application starts and the dashboard loads.</td><td>No schema errors in the log.</td></tr>
+            <tr><td class="step">5</td><td>On failure, roll back one revision with <code>make migrate-down</code>; if the data is inconsistent, restore per OP-12 instead.</td><td>Known-good state restored.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note warn">
+          <p><span class="t">A down-migration is not a restore</span>
+          Rolling back a revision reverses the schema change but cannot recover data that the
+          forward migration dropped or transformed. Where a migration is destructive, OP-12
+          restore is the only safe recovery path — which is why step 1 precedes everything.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ PART B ════════ -->
+    <p class="part">Part B · Access control</p>
+
+    <section id="op05">
+      <div class="proc">
+        <h2><span class="sec">OP-05 · Mandatory</span>User onboarding and access provisioning</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Organization Owner</b></div>
+          <div><span>Trigger</span><b>Joiner request</b></div>
+          <div><span>Frequency</span><b>As required</b></div>
+          <div><span>Duration</span><b>~5 minutes</b></div>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Obtain written authorisation from the requester's line manager, stating the role required.</td><td>Authorisation recorded.</td></tr>
+            <tr><td class="step">2</td><td>Apply least privilege: grant <code>viewer</code> unless the duties demonstrably require more. Reserve <code>owner</code> for no more than two people per organization.</td><td>Role justified in the record.</td></tr>
+            <tr><td class="step">3</td><td>In <strong>Settings → Members</strong>, invite the user with the approved role.</td><td>Member appears in the list.</td></tr>
+            <tr><td class="step">4</td><td>Confirm the new member can sign in and sees only their own organization's data.</td><td>Tenancy verified.</td></tr>
+            <tr><td class="step">5</td><td>Record: name, email, role granted, approver, date.</td><td>Access register updated.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note">
+          <p><span class="t">Interface visibility is not an access control</span>
+          Role checks execute at both the route and the service layer. A hidden button is a
+          courtesy; the API refuses an unauthorised call regardless of what the client rendered.
+          Never treat a hidden control as a substitute for the correct role.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="op06">
+      <div class="proc">
+        <h2><span class="sec">OP-06 · Mandatory</span>Periodic access review</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Reviewer</b></div>
+          <div><span>Trigger</span><b>Calendar</b></div>
+          <div><span>Frequency</span><b>Quarterly</b></div>
+          <div><span>Duration</span><b>~30 minutes</b></div>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Export the member list for every organization from <strong>Settings → Members</strong>.</td><td>Current membership captured.</td></tr>
+            <tr><td class="step">2</td><td>Reconcile against the access register and the current staff list.</td><td>Every account traced to a current, authorised holder.</td></tr>
+            <tr><td class="step">3</td><td>Flag: accounts with no matching staff record; roles exceeding current duties; more than two owners per organization; accounts dormant beyond one quarter.</td><td>Exception list produced.</td></tr>
+            <tr><td class="step">4</td><td>Action every exception through OP-07 or a documented role change.</td><td>Exception list cleared.</td></tr>
+            <tr><td class="step">5</td><td>The Organization Owner signs off the completed review.</td><td>Signed record retained.</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Segregation of duties:</strong> the Reviewer must not be the Platform Operator.
+        A review performed by the person who provisions access provides no assurance.</p>
+      </div>
+    </section>
+
+    <section id="op07">
+      <div class="proc">
+        <h2><span class="sec">OP-07 · Mandatory</span>Offboarding and credential revocation</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Organization Owner</b></div>
+          <div><span>Trigger</span><b>Leaver or role change</b></div>
+          <div><span>Frequency</span><b>As required</b></div>
+          <div><span>Target</span><b>Same business day</b></div>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Remove the member in <strong>Settings → Members</strong>.</td><td>Member no longer listed.</td></tr>
+            <tr><td class="step">2</td><td>Confirm no other organization retains a membership for the same user.</td><td>All memberships removed.</td></tr>
+            <tr><td class="step">3</td><td>Where the departure is not amicable, or credentials may be compromised, escalate to OP-13 immediately.</td><td>Incident opened where applicable.</td></tr>
+            <tr><td class="step">4</td><td>Verify in the audit log that no activity occurs under the account after removal.</td><td>No post-removal entries.</td></tr>
+            <tr><td class="step">5</td><td>Update the access register with the removal date and approver.</td><td>Register current.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note warn">
+          <p><span class="t">Access tokens remain valid for up to 15 minutes</span>
+          Removing a member does not expire an access token already in the holder's browser.
+          Tokens live 15 minutes, so a window exists. Where that window is unacceptable,
+          follow OP-13: rotating <code>SECRET_KEY</code> invalidates every token instantly.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ PART C ════════ -->
+    <p class="part">Part C · Data operations</p>
+
+    <section id="op08">
+      <div class="proc">
+        <h2><span class="sec">OP-08 · Mandatory</span>Data import</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Data Steward</b></div>
+          <div><span>Trigger</span><b>Statement received</b></div>
+          <div><span>Frequency</span><b>Per statement cycle</b></div>
+          <div><span>Duration</span><b>~10 minutes</b></div>
+        </div>
+
+        <h4>Accepted input</h4>
+        <div class="tw"><table>
+          <thead><tr><th>Property</th><th>Value</th></tr></thead>
+          <tbody>
+            <tr><td>Extensions</td><td class="m">.csv .tsv .json .xlsx .xls</td></tr>
+            <tr><td>Maximum size</td><td class="num">10 MB</td></tr>
+            <tr><td>Date formats</td><td class="m">%Y-%m-%d · %d/%m/%Y · %m/%d/%Y · %d-%m-%Y</td></tr>
+            <tr><td>Leading rows skippable</td><td class="num">0–100</td></tr>
+          </tbody>
+        </table></div>
+        <p>Filenames containing <code>/</code>, <code>\</code> or <code>..</code> are rejected. A
+        date that does not match the selected format falls back to ISO before erroring.</p>
+
+        <h4>Required columns by target</h4>
+        <div class="tw"><table>
+          <thead><tr><th>Target</th><th>Required</th><th>Optional</th></tr></thead>
+          <tbody>
+            <tr><td class="m">transactions</td><td class="m">transaction_type, trade_date</td><td class="m">asset_symbol, quantity, price, fees, currency, external_id, account_id, portfolio_id, notes</td></tr>
+            <tr><td class="m">holdings</td><td class="m">asset_symbol, quantity, as_of_date</td><td class="m">cost_basis, account_id, portfolio_id</td></tr>
+            <tr><td class="m">prices</td><td class="m">date, symbol, close</td><td class="m">open, high, low, volume</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>Procedure</h4>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Record the source: provider, statement period, file checksum.</td><td>Provenance captured before import.</td></tr>
+            <tr><td class="step">2</td><td>Include <code>external_id</code> on transaction files wherever the provider supplies a reference.</td><td>Re-import of an overlapping period will not duplicate rows.</td></tr>
+            <tr><td class="step">3</td><td>In the wizard, select the target and destination portfolio, set the date format and any leading rows to skip, then upload.</td><td>File accepted.</td></tr>
+            <tr><td class="step">4</td><td><strong>Review the preview.</strong> Nothing is written at this stage. Check the valid-row count against the statement and read every reported error.</td><td>Counts reconcile; errors understood.</td></tr>
+            <tr><td class="step">5</td><td>If the valid count does not match the statement, stop. Correct the file and repeat from step 3. Do not commit a partial import to "see what happens".</td><td>Only a reconciled file proceeds.</td></tr>
+            <tr><td class="step">6</td><td>Commit. Record the returned imported / skipped / errored counts.</td><td>Counts recorded.</td></tr>
+            <tr><td class="step">7</td><td>Reconcile the resulting positions against the statement's closing balances.</td><td>Positions agree.</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="note good">
+          <p><span class="t">The preview step is the control</span>
+          Preview parses and validates without writing. It is the only point at which an error is
+          free to correct. Skipping it converts a file problem into a data problem requiring
+          OP-12.</p>
+        </div>
+        <div class="note">
+          <p><span class="t">Broker exports rarely carry internal identifiers</span>
+          <code>account_id</code> and <code>portfolio_id</code> are optional precisely because a
+          downloaded statement never contains this system's UUIDs. Omitted rows land in the
+          portfolio selected in the wizard — so selecting the correct portfolio at step 3 is
+          load-bearing. Statements that open with an account summary or disclaimer page need
+          <strong>Skip Leading Rows</strong> set so the true header is found.</p>
+        </div>
+        <p><strong>Records:</strong> source file and checksum, statement period, preview counts,
+        commit counts, reconciliation outcome, steward name, date.</p>
+      </div>
+    </section>
+
+    <section id="op09">
+      <div class="proc">
+        <h2><span class="sec">OP-09</span>Price maintenance</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Data Steward</b></div>
+          <div><span>Trigger</span><b>Valuation required</b></div>
+          <div><span>Frequency</span><b>Per valuation cycle</b></div>
+          <div><span>Duration</span><b>~5 minutes</b></div>
+        </div>
+        <div class="note warn">
+          <p><span class="t">The platform has no market data feed</span>
+          Every price originates from the seeder, a price import, or a trade import. Valuations
+          are only as current as the most recent price file. Any report issued from this platform
+          must state the price as-of date.</p>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Obtain a price file for the valuation date from the approved source.</td><td>File covers every held instrument.</td></tr>
+            <tr><td class="step">2</td><td>Import with target <code>prices</code> per OP-08. Prices are organization-wide and need no portfolio.</td><td>Prices loaded.</td></tr>
+            <tr><td class="step">3</td><td>Spot-check three holdings against the source.</td><td>Values agree.</td></tr>
+            <tr><td class="step">4</td><td>Investigate any position valued at zero — it indicates a missing price, not a zero position.</td><td>No unexplained zero valuations.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Trade imports seed a price point from the trade price, so a newly imported position
+        values immediately without a separate price file.</p>
+      </div>
+    </section>
+
+    <section id="op10">
+      <div class="proc">
+        <h2><span class="sec">OP-10</span>Data export and reporting</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Data Steward</b></div>
+          <div><span>Trigger</span><b>Report request</b></div>
+          <div><span>Frequency</span><b>As required</b></div>
+          <div><span>Duration</span><b>~5 minutes</b></div>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Confirm the requester is authorised to receive the organization's data.</td><td>Authorisation recorded.</td></tr>
+            <tr><td class="step">2</td><td>Export from the Transactions screen, or call the export endpoint with the required filters.</td><td>CSV produced.</td></tr>
+            <tr><td class="step">3</td><td>Verify the row count and date range against the request.</td><td>Export matches the request.</td></tr>
+            <tr><td class="step">4</td><td>Transfer by an approved channel. Exported CSV carries no tenancy controls once it leaves the platform.</td><td>Delivery logged.</td></tr>
+          </tbody>
+        </table></div>
+<pre>GET /api/v1/transactions/export?portfolio_id=&lt;uuid&gt;&amp;date_from=2026-01-01&amp;date_to=2026-12-31</pre>
+        <p>The response streams rather than buffering, so large ledgers do not exhaust the
+        service. Export is rate-limited as a bulk operation (Appendix A).</p>
+      </div>
+    </section>
+
+    <!-- ════════ PART D ════════ -->
+    <p class="part">Part D · Continuity</p>
+
+    <section id="op11">
+      <div class="proc">
+        <h2><span class="sec">OP-11 · Mandatory</span>Backup</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Platform Operator</b></div>
+          <div><span>Trigger</span><b>Schedule + pre-change</b></div>
+          <div><span>Frequency</span><b>Daily, and before OP-03/04</b></div>
+          <div><span>Retention</span><b>30 days minimum</b></div>
+        </div>
+
+        <div class="note danger">
+          <p><span class="t">Never copy the database file while the service is running</span>
+          The database runs in WAL journal mode. Committed transactions may live in the
+          <code>-wal</code> sidecar rather than the main file, so <code>cp oldmoney.db</code>
+          captures a torn state that restores silently and incompletely. Use the online backup
+          API below, which checkpoints correctly against a live database.</p>
+        </div>
+
+        <h4>Procedure — containerised instance</h4>
+<pre><span class="c"># online, WAL-safe backup taken against the running service</span>
+docker compose exec api python -c <span class="p">"
+import sqlite3
+src = sqlite3.connect('/app/data/oldmoney.db')
+dst = sqlite3.connect('/app/data/backup.db')
+src.backup(dst); dst.close(); src.close()
+print('backup complete')
+"</span>
+
+<span class="c"># copy the consistent snapshot out of the container</span>
+docker compose cp api:/app/data/backup.db ./oldmoney-$(date +%F).db
+
+<span class="c"># remove the in-container working copy</span>
+docker compose exec api rm /app/data/backup.db</pre>
+
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Run the online backup above.</td><td><code>backup complete</code> printed; no error.</td></tr>
+            <tr><td class="step">2</td><td>Copy the snapshot to storage separate from the host.</td><td>Backup exists off-host.</td></tr>
+            <tr><td class="step">3</td><td>Verify integrity: <code>sqlite3 &lt;file&gt; "PRAGMA integrity_check;"</code> returns <code>ok</code>.</td><td>Integrity confirmed.</td></tr>
+            <tr><td class="step">4</td><td>Record the backup in the register: timestamp, file, size, integrity result.</td><td>Register updated.</td></tr>
+            <tr><td class="step">5</td><td>Apply retention: keep 30 days minimum; delete older copies in line with the retention policy.</td><td>Retention enforced.</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="note warn">
+          <p><span class="t">An unverified backup is not a backup</span>
+          A backup that has never been restored is an assumption. OP-12 step 6 requires a test
+          restore at least quarterly; record the result against the backup register.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="op12">
+      <div class="proc">
+        <h2><span class="sec">OP-12 · Mandatory</span>Restore</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Platform Operator</b></div>
+          <div><span>Trigger</span><b>Data loss or failed change</b></div>
+          <div><span>Frequency</span><b>Test quarterly</b></div>
+          <div><span>Duration</span><b>~15 minutes</b></div>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Declare an incident per OP-13 and record the restore decision and its approver.</td><td>Incident open.</td></tr>
+            <tr><td class="step">2</td><td>Stop the stack: <code>make down</code>.</td><td>No process holds the database.</td></tr>
+            <tr><td class="step">3</td><td>Preserve the current database alongside the restore target — do not overwrite it. It is evidence.</td><td>Damaged copy retained.</td></tr>
+            <tr><td class="step">4</td><td>Place the chosen backup at the database path and remove any stale <code>-wal</code> and <code>-shm</code> sidecars.</td><td>Only the restored file present.</td></tr>
+            <tr><td class="step">5</td><td>Start the stack and confirm health, then confirm the schema is at head (OP-04).</td><td>Service healthy; schema current.</td></tr>
+            <tr><td class="step">6</td><td>Verify content: sign in, check one portfolio's holdings and the most recent transactions against expectation.</td><td>Data matches the backup point.</td></tr>
+            <tr><td class="step">7</td><td>Identify and document all data written after the backup point. It is lost and must be re-entered or re-imported.</td><td>Loss quantified in the incident record.</td></tr>
+          </tbody>
+        </table></div>
+        <p><strong>Records:</strong> incident reference, backup used, restore timestamp, data-loss
+        window, verification outcome, approver.</p>
+      </div>
+    </section>
+
+    <section id="op13">
+      <div class="proc">
+        <h2><span class="sec">OP-13 · Mandatory</span>Incident response</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Platform Operator</b></div>
+          <div><span>Trigger</span><b>Detection</b></div>
+          <div><span>Frequency</span><b>As required</b></div>
+          <div><span>First response</span><b>Within 1 hour</b></div>
+        </div>
+
+        <h4>Severity</h4>
+        <div class="tw"><table>
+          <thead><tr><th>Level</th><th>Definition</th><th>Response</th></tr></thead>
+          <tbody>
+            <tr><td class="m">SEV-1</td><td>Credential compromise, suspected unauthorised access, or cross-tenant data exposure</td><td>Immediate; notify Document Owner</td></tr>
+            <tr><td class="m">SEV-2</td><td>Data loss or corruption; service unavailable</td><td>Same business day</td></tr>
+            <tr><td class="m">SEV-3</td><td>Incorrect data from a bad import; degraded function</td><td>Next business day</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>Response</h4>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Open an incident record: detection time, reporter, observed symptoms, assessed severity.</td><td>Incident logged.</td></tr>
+            <tr><td class="step">2</td><td>Contain. For SEV-1, rotate <code>SECRET_KEY</code> per OP-02 — this invalidates every issued token immediately — then remove affected memberships.</td><td>Access revoked.</td></tr>
+            <tr><td class="step">3</td><td>Preserve evidence: export the relevant audit log entries and retain the current database before any remediation.</td><td>Evidence secured.</td></tr>
+            <tr><td class="step">4</td><td>Investigate via the audit log (OP-15), filtering on user, organization and time window.</td><td>Scope established.</td></tr>
+            <tr><td class="step">5</td><td>Remediate: restore per OP-12, re-import per OP-08, or correct configuration per OP-02 as applicable.</td><td>Service correct.</td></tr>
+            <tr><td class="step">6</td><td>Record root cause and corrective actions; review whether a procedure change is needed.</td><td>Incident closed with actions assigned.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>Built-in protective controls</h4>
+        <div class="tw"><table>
+          <thead><tr><th>Control</th><th>Behaviour</th></tr></thead>
+          <tbody>
+            <tr><td>Refresh token reuse</td><td>Presenting an already-spent refresh token revokes every token for that user automatically — the signature of a stolen token.</td></tr>
+            <tr><td>Failed sign-in</td><td>Five failures lock the account for 15 minutes.</td></tr>
+            <tr><td>Password change</td><td>Revokes all existing sessions for that user.</td></tr>
+            <tr><td>Sign out everywhere</td><td>Revokes all sessions on demand — the correct response to a lost device.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <!-- ════════ PART E ════════ -->
+    <p class="part">Part E · Assurance</p>
+
+    <section id="op14">
+      <div class="proc">
+        <h2><span class="sec">OP-14 · Mandatory</span>AI Copilot configuration and data handling</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Platform Operator</b></div>
+          <div><span>Trigger</span><b>Provider change</b></div>
+          <div><span>Frequency</span><b>Review annually</b></div>
+          <div><span>Approval</span><b>Organization Owner</b></div>
+        </div>
+
+        <div class="note danger">
+          <p><span class="t">Provider choice is a data-residency decision</span>
+          With <code>AI_PROVIDER=ollama</code> inference runs locally and no portfolio data leaves
+          the host. Selecting <code>openai</code> or <code>groq</code> transmits portfolio
+          details to that vendor on every request. Changing the provider therefore requires
+          Organization Owner approval and a recorded assessment of the data being disclosed.</p>
+        </div>
+
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Confirm the approved provider for this instance. Default and preferred is <code>ollama</code>.</td><td>Decision recorded.</td></tr>
+            <tr><td class="step">2</td><td>For local inference, install the models on the host: <code>llama3.1:8b</code> and <code>nomic-embed-text</code>.</td><td>Models present.</td></tr>
+            <tr><td class="step">3</td><td>Verify reachability: <code>GET /api/v1/ai/status</code>. From a container the host is <code>host.docker.internal:11434</code>, not <code>localhost</code>.</td><td>Provider reports available.</td></tr>
+            <tr><td class="step">4</td><td>If a hosted provider is approved, record the approval, the vendor and the data categories disclosed.</td><td>Assessment filed.</td></tr>
+            <tr><td class="step">5</td><td>Confirm tenancy: ask the Copilot for a portfolio belonging to another organization and verify refusal.</td><td>Request refused.</td></tr>
+          </tbody>
+        </table></div>
+
+        <h4>Tool access</h4>
+        <p>The model does not answer from memory; it calls four read-only tools against live
+        data — <code>get_portfolio</code>, <code>get_holdings</code>,
+        <code>list_transactions</code> and <code>search_documents</code>. The system prompt is
+        scoped to the caller's organization and every requested portfolio is ownership-checked
+        before data is returned.</p>
+        <p>The Copilot is optional. If no provider is reachable, every other function of the
+        platform continues to operate.</p>
+      </div>
+    </section>
+
+    <section id="op15">
+      <div class="proc">
+        <h2><span class="sec">OP-15 · Mandatory</span>Audit log review</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Reviewer</b></div>
+          <div><span>Trigger</span><b>Calendar + incident</b></div>
+          <div><span>Frequency</span><b>Monthly</b></div>
+          <div><span>Duration</span><b>~30 minutes</b></div>
+        </div>
+
+        <h4>What is recorded</h4>
+        <p>Every mutating request (<code>POST</code>, <code>PUT</code>, <code>PATCH</code>,
+        <code>DELETE</code>) writes a row to <code>audit_logs</code>:</p>
+        <div class="tw"><table>
+          <thead><tr><th>Field</th><th>Content</th></tr></thead>
+          <tbody>
+            <tr><td class="m">org_id · user_id</td><td>Acting tenant and user</td></tr>
+            <tr><td class="m">action</td><td>Operation performed</td></tr>
+            <tr><td class="m">resource_type · resource_id</td><td>Object affected</td></tr>
+            <tr><td class="m">before_state · after_state</td><td>Values before and after the change</td></tr>
+            <tr><td class="m">ip_address · user_agent</td><td>Origin of the request</td></tr>
+            <tr><td class="m">request_id</td><td>Correlates to the service log</td></tr>
+          </tbody>
+        </table></div>
+
+        <div class="note warn">
+          <p><span class="t">Two documented gaps in coverage</span>
+          Read operations are not audited — the log shows what changed, never who looked.
+          Access to data cannot be reconstructed from it. Separately,
+          <code>/api/v1/ai/conversations</code> and <code>/health</code> are deliberately excluded
+          as high-volume paths, so Copilot conversation creation does not appear. Do not rely on
+          this log to evidence either.</p>
+        </div>
+
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Review all deletions in the period, and every change to membership or role.</td><td>Each traced to an authorised request.</td></tr>
+            <tr><td class="step">2</td><td>Review activity outside normal working hours and from unexpected addresses.</td><td>Each explained.</td></tr>
+            <tr><td class="step">3</td><td>Confirm no activity appears under accounts removed under OP-07.</td><td>No post-removal entries.</td></tr>
+            <tr><td class="step">4</td><td>Raise anything unexplained as an incident under OP-13.</td><td>Incident opened where required.</td></tr>
+            <tr><td class="step">5</td><td>Record the review: period, reviewer, exceptions, outcome.</td><td>Signed record retained.</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </section>
+
+    <section id="op16">
+      <div class="proc">
+        <h2><span class="sec">OP-16 · Mandatory</span>Decommissioning</h2>
+        <div class="proc-meta">
+          <div><span>Owner</span><b>Platform Operator</b></div>
+          <div><span>Trigger</span><b>Approved retirement</b></div>
+          <div><span>Frequency</span><b>Once per instance</b></div>
+          <div><span>Approval</span><b>Organization Owner</b></div>
+        </div>
+        <div class="tw"><table>
+          <thead><tr><th class="num">#</th><th>Action</th><th>Expected result</th></tr></thead>
+          <tbody>
+            <tr><td class="step">1</td><td>Obtain written approval naming the instance and the retention requirement for its data.</td><td>Approval filed.</td></tr>
+            <tr><td class="step">2</td><td>Export all required records per OP-10 and take a final backup per OP-11.</td><td>Records preserved for the retention period.</td></tr>
+            <tr><td class="step">3</td><td>Verify the final backup restores into a scratch instance (OP-12).</td><td>Archive proven readable.</td></tr>
+            <tr><td class="step">4</td><td>Notify all members that the instance is being retired and access will end.</td><td>Notice issued.</td></tr>
+            <tr><td class="step">5</td><td>Destroy the running instance and its volumes: <code>make clean-all</code> removes containers, volumes, caches and dependencies.</td><td>Instance and data volume removed.</td></tr>
+            <tr><td class="step">6</td><td>Revoke any hosted AI provider keys issued to this instance.</td><td>Keys revoked at the vendor.</td></tr>
+            <tr><td class="step">7</td><td>Update the asset register and record the destruction date and operator.</td><td>Register closed out.</td></tr>
+          </tbody>
+        </table></div>
+        <div class="note danger">
+          <p><span class="t"><code>make clean-all</code> is irreversible</span>
+          It removes Docker volumes, taking the database with them. Step 3 exists because the
+          archive is the only remaining copy once step 5 runs. Do not reorder these steps.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════ APPENDICES ════════ -->
+    <p class="part">Appendices</p>
+
+    <section id="axa">
+      <h2><span class="sec">Appendix A</span>Control reference</h2>
+
+      <h3>A.1 Authentication &amp; session</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Control</th><th>Value</th></tr></thead>
+        <tbody>
+          <tr><td>Password hashing</td><td class="m">argon2id</td></tr>
+          <tr><td>Access token lifetime</td><td class="num">15 minutes</td></tr>
+          <tr><td>Refresh token lifetime</td><td class="num">30 days</td></tr>
+          <tr><td>Refresh rotation</td><td>On every use; reuse revokes all tokens</td></tr>
+          <tr><td>Failed attempts before lockout</td><td class="num">5</td></tr>
+          <tr><td>Lockout duration</td><td class="num">15 minutes</td></tr>
+          <tr><td>Minimum signing-key length</td><td class="num">32 characters</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>A.2 Rate limits</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Endpoint</th><th class="num">Limit</th></tr></thead>
+        <tbody>
+          <tr><td class="m">POST /auth/login</td><td class="num">10 / min</td></tr>
+          <tr><td class="m">POST /auth/register</td><td class="num">10 / min</td></tr>
+          <tr><td class="m">POST /auth/refresh</td><td class="num">20 / min</td></tr>
+          <tr><td class="m">POST /auth/change-password</td><td class="num">5 / min</td></tr>
+          <tr><td class="m">POST /imports/preview · /commit</td><td class="num">10 / min</td></tr>
+          <tr><td class="m">GET /transactions/export</td><td class="num">10 / min</td></tr>
+          <tr><td>Default for other writes</td><td class="num">60 / min</td></tr>
+          <tr><td class="m">POST /ai/conversations</td><td class="num">30 / min</td></tr>
+          <tr><td class="m">POST /ai/…/messages</td><td class="num">60 / min</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>A.3 Request &amp; payload limits</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Limit</th><th class="num">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Upload body</td><td class="num">10 MB</td></tr>
+          <tr><td>JSON body</td><td class="num">1 MB</td></tr>
+          <tr><td>Copilot message length</td><td class="num">8,000 chars</td></tr>
+          <tr><td>Conversations per user</td><td class="num">500</td></tr>
+          <tr><td>Messages per conversation</td><td class="num">200</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>A.4 Transaction types</h3>
+      <p class="lede"><code>BUY</code> · <code>SELL</code> · <code>DIVIDEND</code> ·
+      <code>INTEREST</code> · <code>DEPOSIT</code> · <code>WITHDRAWAL</code> ·
+      <code>TRANSFER_IN</code> · <code>TRANSFER_OUT</code> · <code>FEE</code> ·
+      <code>TAX</code> · <code>SPLIT</code> · <code>MERGER</code></p>
+
+      <h3>A.5 Asset types</h3>
+      <p class="lede"><code>EQUITY</code> · <code>ETF</code> · <code>MUTUAL_FUND</code> ·
+      <code>BOND</code> · <code>CRYPTO</code> · <code>PE_VC</code> · <code>REAL_ESTATE</code> ·
+      <code>DERIVATIVE</code> · <code>CASH</code> · <code>ALTERNATIVE</code></p>
+
+      <h3>A.6 Supported currencies</h3>
+      <p class="lede"><code>USD</code> · <code>EUR</code> · <code>GBP</code> · <code>JPY</code> ·
+      <code>CHF</code> · <code>CAD</code> · <code>AUD</code> · <code>SGD</code> ·
+      <code>HKD</code> — recorded as labels only; see Appendix C.</p>
+    </section>
+
+    <section id="axb">
+      <h2><span class="sec">Appendix B</span>Command index</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Command</th><th>Effect</th><th>Used by</th></tr></thead>
+        <tbody>
+          <tr><td class="m">make up</td><td>Start all services, detached</td><td class="m">OP-01, OP-03</td></tr>
+          <tr><td class="m">make down</td><td>Stop all services</td><td class="m">OP-12</td></tr>
+          <tr><td class="m">make build</td><td>Rebuild images without cache</td><td class="m">OP-03</td></tr>
+          <tr><td class="m">make logs</td><td>Tail service logs</td><td class="m">OP-13</td></tr>
+          <tr><td class="m">make ps</td><td>Show service status</td><td class="m">OP-03</td></tr>
+          <tr><td class="m">make migrate</td><td>Apply migrations to head</td><td class="m">OP-04</td></tr>
+          <tr><td class="m">make migrate-down</td><td>Roll back one revision</td><td class="m">OP-04</td></tr>
+          <tr><td class="m">make migrate-history</td><td>Show revision history</td><td class="m">OP-04</td></tr>
+          <tr><td class="m">make check</td><td>Full gate: lint then test</td><td class="m">OP-03</td></tr>
+          <tr><td class="m">make seed</td><td>Load demo data — evaluation instances only</td><td class="m">—</td></tr>
+          <tr><td class="m">make seed-reset</td><td>Destroy the database and re-seed</td><td class="m">—</td></tr>
+          <tr><td class="m">make clean-all</td><td>Remove volumes, modules and caches</td><td class="m">OP-16</td></tr>
+        </tbody>
+      </table></div>
+      <div class="note danger">
+        <p><span class="t">Three commands destroy data</span>
+        <code>make seed</code> writes demonstration records into the live database.
+        <code>make seed-reset</code> drops the schema entirely. <code>make clean-all</code>
+        removes the Docker volume holding the database. None are reversible without OP-12.</p>
+      </div>
+    </section>
+
+    <section id="axc">
+      <h2><span class="sec">Appendix C</span>Known limitations</h2>
+      <p class="lede">
+        Conditions present in the current version that operators must plan around. Each is a
+        property of the software, not a misconfiguration.
+      </p>
+      <div class="tw"><table>
+        <thead><tr><th>Limitation</th><th>Operational consequence</th></tr></thead>
+        <tbody>
+          <tr><td>No market data feed</td><td>Valuations are only as current as the last price import. Reports must state the price as-of date (OP-09).</td></tr>
+          <tr><td>No currency conversion</td><td>A portfolio mixing currencies produces totals that add unlike units. Operate one currency per portfolio until multi-currency support ships.</td></tr>
+          <tr><td>Reads are not audited</td><td>Access to data cannot be evidenced from the audit log (OP-15).</td></tr>
+          <tr><td>Ownership Graph is demonstration data</td><td>The <code>/ownership</code> screen renders a fixed example hierarchy, not tenant data, and is absent from the navigation. Never cite it in a report.</td></tr>
+          <tr><td>Deletion cascades</td><td>Deleting a portfolio removes its accounts, holdings and transactions. There is no soft-delete or in-product undo; recovery is OP-12 only.</td></tr>
+          <tr><td>Token revocation lag</td><td>Removing a member leaves their access token valid for up to 15 minutes (OP-07).</td></tr>
+          <tr><td>Single-node SQLite</td><td>No clustering or replication. Availability depends on the host; continuity depends entirely on OP-11.</td></tr>
+          <tr><td>Lint gate caveat</td><td>The web client carries a legacy ESLint configuration; <code>npm run lint</code> fails under ESLint 9 until migrated. Run <code>ESLINT_USE_FLAT_CONFIG=false npx eslint src --ext ts,tsx</code> in the interim. Type-check and build are unaffected (OP-03 step 1).</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="axd">
+      <h2><span class="sec">Appendix D</span>Revision history</h2>
+      <div class="tw"><table>
+        <thead><tr><th>Rev</th><th>Date</th><th>Author</th><th>Summary</th></tr></thead>
+        <tbody>
+          <tr><td class="m">1.0</td><td class="m">2026-12-09</td><td>Platform Operator</td><td>Initial issue. Sixteen procedures across deployment, access control, data operations, continuity and assurance, derived from the application source.</td></tr>
+        </tbody>
+      </table></div>
+
+      <h3>Approval</h3>
+      <div class="tw"><table>
+        <thead><tr><th>Role</th><th>Name</th><th>Signature</th><th>Date</th></tr></thead>
+        <tbody>
+          <tr><td>Author</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td>Reviewer</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td>Approver (Document Owner)</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>
+      <strong>SOP-OM-001 · Revision 1.0 · Controlled document.</strong>
+      Printed copies are uncontrolled and valid only on the day of printing. The current
+      revision is the one published at this address.
+    </p>
+    <p>
+      Procedures are derived from the OldMoney application source. Where this document and the
+      source disagree, the source governs and the discrepancy must be raised as a defect
+      against this SOP.
+    </p>
+  </footer>
+
+</div>
+
+<button class="themer" id="themeToggle" type="button" aria-label="Switch colour theme">Theme</button>
+
+<script>
+(function () {
+  // ── theme toggle ──
+  var btn = document.getElementById('themeToggle');
+  var root = document.documentElement;
+  function current() {
+    var set = root.getAttribute('data-theme');
+    if (set) return set;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+  btn.addEventListener('click', function () {
+    var next = current() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('om-sop-theme', next); } catch (e) { /* storage blocked */ }
+  });
+  try {
+    var saved = localStorage.getItem('om-sop-theme');
+    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  } catch (e) { /* storage blocked */ }
+
+  // ── scrollspy ──
+  var links = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute('href').slice(1)] = a; });
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  if (!('IntersectionObserver' in window) || !sections.length) return;
+
+  var visible = {};
+  function paint() {
+    var cur = null;
+    for (var i = 0; i < sections.length; i++) {
+      if (visible[sections[i].id]) { cur = sections[i].id; break; }
+    }
+    links.forEach(function (a) { a.classList.remove('on'); });
+    if (cur && byId[cur]) byId[cur].classList.add('on');
+  }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { visible[e.target.id] = e.isIntersecting; });
+    paint();
+  }, { rootMargin: '-8% 0px -72% 0px', threshold: 0 });
+  sections.forEach(function (s) { io.observe(s); });
+  if (byId[sections[0].id]) byId[sections[0].id].classList.add('on');
+})();
+</script>
+</body>
+</html>
